@@ -34,10 +34,12 @@ make install PREFIX=$HOME/.local     # per-user install, no root needed
 make install DESTDIR=/tmp/stage      # stage under a scratch root
 ```
 
-`make install` builds the binary and installs it to `$(PREFIX)/bin`. `PREFIX`
-defaults to `/usr/local`, and `BINDIR` and `DESTDIR` are also honored. It
-installs only the binary, not the manual page. This is for unpackaged local
-installs; use the release packages below for distribution-managed installs.
+`make install` builds the binary and installs it to `$(PREFIX)/bin`, and
+installs the manual page to `$(PREFIX)/share/man/man1`. `PREFIX` defaults to
+`/usr/local`, and `BINDIR`, `MANDIR` and `DESTDIR` are also honored. This is
+for unpackaged local installs; use the release packages below for
+distribution-managed installs. For a `PREFIX` outside the default `man` search
+path (such as `$HOME/.local`), set `MANPATH` to include `$PREFIX/share/man`.
 
 ## Install release packages
 
