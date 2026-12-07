@@ -26,6 +26,19 @@ make fmt
 Or build directly with `go build -o slurm-top .`. Remove the local binary with
 `make clean`.
 
+## Install from source
+
+```sh
+sudo make install                    # installs /usr/local/bin/slurm-top
+make install PREFIX=$HOME/.local     # per-user install, no root needed
+make install DESTDIR=/tmp/stage      # stage under a scratch root
+```
+
+`make install` builds the binary and installs it to `$(PREFIX)/bin`. `PREFIX`
+defaults to `/usr/local`, and `BINDIR` and `DESTDIR` are also honored. It
+installs only the binary, not the manual page. This is for unpackaged local
+installs; use the release packages below for distribution-managed installs.
+
 ## Install release packages
 
 GitHub releases include Linux `amd64` packages:
